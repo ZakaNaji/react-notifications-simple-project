@@ -1,16 +1,16 @@
 import React from "react";
 import type { Toast } from "../types/types";
+import { useToast } from "../context/ToastContext";
 
 interface Props {
   toast: Toast;
 }
 
 export function ToastItem({ toast }: Props) {
-  // TODO: get dispatch from context
-  // const { dispatch } = useToast();
+  const { dispatch } = useToast();
 
   const onClose = () => {
-    // dispatch({ type: "REMOVE_TOAST", payload: { id: toast.id } });
+    dispatch({ type: "REMOVE_TOAST", payload: { id: toast.id } });
   };
 
   return (
