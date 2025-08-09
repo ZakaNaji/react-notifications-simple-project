@@ -1,19 +1,24 @@
 import React, { useState } from "react";
 import type { ToastVariant } from "../types/types";
-// import { useToast } from "./ToastContext"; // you’ll create it
+import { useToast } from "../context/ToastContext";
 
 export function DemoPanel() {
   const [msg, setMsg] = useState("Saved successfully");
   const [variant, setVariant] = useState<ToastVariant>("success");
   const [duration, setDuration] = useState<number>(3000);
 
-  // const { dispatch } = useToast();
+  const { dispatch } = useToast();
 
   const addToast = () => {
-    // dispatch({
-    //   type: "ADD_TOAST",
-    //   payload: { message: msg, variant, title: variant.toUpperCase(), duration }
-    // });
+    dispatch({
+      type: "ADD_TOAST",
+      payload: {
+        message: msg,
+        variant,
+        title: variant.toUpperCase(),
+        duration,
+      },
+    });
   };
 
   const clearAll = () => {
