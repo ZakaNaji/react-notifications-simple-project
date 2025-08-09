@@ -19,3 +19,8 @@ export type ToastAction =
 export interface ToastState {
   toasts: Toast[];
 }
+
+export type ToastProviderValue = {
+  state: ToastState;
+  dispatch: React.ActionDispatch<[action: ToastAction]>;
+};
