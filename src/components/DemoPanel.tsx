@@ -22,7 +22,7 @@ export function DemoPanel() {
   };
 
   const clearAll = () => {
-    // dispatch({ type: "CLEAR_TOASTS" });
+    dispatch({ type: "CLEAR_TOASTS" });
   };
 
   return (
