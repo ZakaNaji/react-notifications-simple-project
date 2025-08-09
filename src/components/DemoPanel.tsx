@@ -4,9 +4,7 @@ import type { ToastVariant } from "../types/types";
 
 export function DemoPanel() {
   const [msg, setMsg] = useState("Saved successfully");
-  const [variant, setVariant] = useState<
-    "success" | "error" | "info" | "warning"
-  >("success");
+  const [variant, setVariant] = useState<ToastVariant>("success");
   const [duration, setDuration] = useState<number>(3000);
 
   // const { dispatch } = useToast();

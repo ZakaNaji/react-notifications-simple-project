@@ -1,0 +1,25 @@
+import React from "react";
+import type { Toast } from "../types/types";
+
+interface Props {
+  toast: Toast;
+}
+
+export function ToastItem({ toast }: Props) {
+  // TODO: get dispatch from context
+  // const { dispatch } = useToast();
+
+  const onClose = () => {
+    // dispatch({ type: "REMOVE_TOAST", payload: { id: toast.id } });
+  };
+
+  return (
+    <div className={`toast toast--${toast.variant}`}>
+      {toast.title && <strong className="toast-title">{toast.title}</strong>}
+      <div className="toast-message">{toast.message}</div>
+      <button className="toast-close" aria-label="Close" onClick={onClose}>
+        ×
+      </button>
+    </div>
+  );
+}
