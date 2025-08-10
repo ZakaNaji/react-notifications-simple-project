@@ -51,6 +51,13 @@ export function DemoPanel() {
         <button onClick={addToast}>Add toast</button>
         <button onClick={clearAll}>Clear all</button>
       </div>
+      <DispatcherOnly />
     </section>
   );
 }
+
+const DispatcherOnly = () => {
+  const { dispatch } = useToast();
+  console.log("Dispatcher only compoent changed");
+  return <div>Dispatcher only COmponent</div>;
+};
